@@ -1,0 +1,41 @@
+<div>
+  <p><strong>Tiny LogicLab: Insert Logic Circuits from the Editor</strong></p>
+  <p><em>A TinyMCE button that opens the LogicLab circuit builder, so teachers draw a circuit and insert it into any page, book, lesson or quiz text.</em></p>
+  <div>
+    <a href="https://github.com/blagojevicboban/moodle-tiny_logiclab/actions" target="_blank" rel="noreferrer noopener"><img src="https://github.com/blagojevicboban/moodle-tiny_logiclab/actions/workflows/ci.yml/badge.svg" alt="Moodle Plugin CI"></a>
+    <a href="https://moodle.org" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/Moodle-4.5%20to%205.3-orange.svg" alt="Moodle 4.5 to 5.3"></a>
+    <a href="https://github.com/blagojevicboban/moodle-tiny_logiclab" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License GPL v3"></a>
+  </div>
+
+  <hr>
+  <p><strong>What's New in v0.2.0</strong></p>
+  <ul>
+    <li><strong>First public version:</strong> insert, edit and update circuits with the full LogicLab builder and its 27 exercises.</li>
+    <li><strong>Languages:</strong> English, Serbian Latin and Serbian Cyrillic.</li>
+  </ul>
+
+  <hr>
+  <p><strong>Core features</strong></p>
+  <ul>
+    <li><strong>Insert and edit:</strong> a toolbar button and an Insert menu item open the builder in a dialog; double-click a circuit in the editor to change it.</li>
+    <li><strong>Student view:</strong> lock the circuit so students can only operate the switches, and show or hide the truth table and expressions.</li>
+    <li><strong>Safe:</strong> the circuit is stored as escaped JSON in a data attribute and is limited to 64 KB.</li>
+  </ul>
+
+  <hr>
+  <p><strong>The LogicLab plugins</strong></p>
+  <p>LogicLab has three plugins that work together. Install the filter first.</p>
+  <ul>
+    <li><strong>LogicLab Digital Logic Simulator (filter_logiclab):</strong> the simulator and the exercises. Runs in the browser; nothing to install on a server.</li>
+    <li><strong>Tiny LogicLab (tiny_logiclab):</strong> a TinyMCE button that inserts and edits circuits in pages, books, lessons and quiz text. (this plugin)</li>
+    <li><strong>LogicLab circuit question type (qtype_logiclab):</strong> auto-graded circuit questions; the server recomputes the grade from the submitted circuit.</li>
+  </ul>
+
+  <hr>
+  <p><strong>Requirements and privacy</strong></p>
+  <ul>
+    <li>Moodle 4.5 to 5.3 with the TinyMCE editor, and the LogicLab filter (filter_logiclab) installed.</li>
+    <li>The plugin stores no personal data. A capability controls who sees the button.</li>
+  </ul>
+  <p>Source code and issues: <a href="https://github.com/blagojevicboban/moodle-tiny_logiclab" target="_blank" rel="noreferrer noopener">github.com/blagojevicboban/moodle-tiny_logiclab</a>. License: GPL v3 or later.</p>
+</div>
