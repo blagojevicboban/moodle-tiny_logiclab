@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 - 2026-12-05 (stable)
+- The embed in the editor is shown as a card with a header, as in CodeLab.
+
 ## 0.3.0
 
 - Requires filter_logiclab 0.3.0 or later, so the exercise menu offers exercises 28 to 37 (tri-state buffer, buses, integrated circuits, ALU, RAM, ROM and DC mode).
