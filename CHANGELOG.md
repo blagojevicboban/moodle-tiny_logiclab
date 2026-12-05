@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- Requires filter_logiclab 0.3.0 or later, so the exercise menu offers exercises 28 to 37 (tri-state buffer, buses, integrated circuits, ALU, RAM, ROM and DC mode).
+- Updated Marketplace description with live demo links.
+
 ## 0.2.0
 
 - TinyMCE button and menu item that insert and edit LogicLab circuits, with options to lock editing and to hide the analysis.
