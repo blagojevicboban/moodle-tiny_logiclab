@@ -25,7 +25,6 @@ import ModalSaveCancel from 'core/modal_save_cancel';
 import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {getString} from 'core/str';
-import {Workspace} from 'filter_logiclab/ui/workspace';
 import {load as loadWorkspaceStrings} from 'filter_logiclab/ui/langload';
 import {component} from './common';
 import {MAX_CIRCUIT_BYTES, buildEmbedHtml, parseEmbedAttributes} from './embed';
@@ -54,16 +53,19 @@ function showError(bodyEl, message) {
 export async function openDialog(editor, existingNode = null) {
     const existing = existingNode
         ? parseEmbedAttributes(existingNode.getAttribute('data-circuit'), existingNode.getAttribute('data-mode'),
-            existingNode.getAttribute('data-analyzer'))
-        : {circuit: null, readOnly: false, analyzer: true};
+            existingNode.getAttribute('data-analyzer'), existingNode.getAttribute('data-presets'))
+        : {circuit: null, readOnly: false, analyzer: true, showPresets: false};
     const isEditing = Boolean(existingNode && existing.circuit);
     const maxKb = Math.round(MAX_CIRCUIT_BYTES / 1024);
 
-    const [title, saveLabel, readonlyLabel, analyzerLabel, workspaceAria, mountFailedText, tooLargeText] = await Promise.all([
+    const [
+        title, saveLabel, readonlyLabel, analyzerLabel, presetsLabel, workspaceAria, mountFailedText, tooLargeText,
+    ] = await Promise.all([
         getString('dialogtitle', component),
         getString(isEditing ? 'update' : 'insert', component),
         getString('readonly', component),
         getString('analyzerlabel', component),
+        getString('presetslabel', component),
         getString('workspacearia', component),
         getString('mountfailed', component),
         getString('circuittoolarge', component, maxKb),
@@ -74,6 +76,8 @@ export async function openDialog(editor, existingNode = null) {
         readonlychecked: existing.readOnly,
         analyzerlabel: analyzerLabel,
         analyzerchecked: existing.analyzer,
+        presetslabel: presetsLabel,
+        presetschecked: existing.showPresets,
         workspacearia: workspaceAria,
     });
 
@@ -91,7 +95,10 @@ export async function openDialog(editor, existingNode = null) {
             return;
         }
         try {
-            await loadWorkspaceStrings();
+            const [, {Workspace}] = await Promise.all([
+                loadWorkspaceStrings(),
+                import('filter_logiclab/ui/workspace-lazy'),
+            ]);
             workspace = new Workspace(mount, existing.circuit ?
                 {circuit: existing.circuit, showPresets: true} : {preset: 'p01_basic_gates', showPresets: true});
             await workspace.ready;
@@ -113,8 +120,9 @@ export async function openDialog(editor, existingNode = null) {
         }
         const readOnly = Boolean(bodyEl?.querySelector('#tiny-logiclab-readonly')?.checked);
         const analyzer = Boolean(bodyEl?.querySelector('#tiny-logiclab-analyzer')?.checked);
+        const showPresets = Boolean(bodyEl?.querySelector('#tiny-logiclab-presets')?.checked);
         const placeholderText = await getString('placeholder', component, circuit.nodes.length);
-        const result = buildEmbedHtml(circuit, {readOnly, analyzer, placeholderText});
+        const result = buildEmbedHtml(circuit, {readOnly, analyzer, showPresets, placeholderText});
         if (!result.ok) {
             ev.preventDefault();
             if (bodyEl) {

@@ -57,6 +57,7 @@ function isCircuit(circuit) {
  * @param {Object} [options]
  * @param {boolean} [options.readOnly=false] students can only operate the switches
  * @param {boolean} [options.analyzer=true] show the truth table and expressions
+ * @param {boolean} [options.showPresets=false] show the exercise menu to students
  * @param {string} [options.placeholderText=''] localised placeholder text
  * @param {number} [options.maxBytes=MAX_CIRCUIT_BYTES]
  * @returns {{ok: boolean, html?: string, error?: string, sizeBytes?: number}}
@@ -73,9 +74,10 @@ export function buildEmbedHtml(circuit, options = {}) {
     }
     const mode = options.readOnly ? 'readonly' : 'sandbox';
     const analyzer = options.analyzer === false ? '0' : '1';
+    const presetsAttr = options.showPresets ? ' data-presets="1"' : '';
     const label = escapeHtmlAttr(options.placeholderText || `LogicLab (${circuit.nodes.length})`);
     const html = `<div class="logiclab-embed" data-logiclab="1" data-mode="${mode}" data-analyzer="${analyzer}"`
-        + ` data-circuit="${escapeHtmlAttr(serialized)}"><p>${label}</p></div>`;
+        + `${presetsAttr} data-circuit="${escapeHtmlAttr(serialized)}"><p>${label}</p></div>`;
     return {ok: true, html, sizeBytes};
 }
 
@@ -85,18 +87,20 @@ export function buildEmbedHtml(circuit, options = {}) {
  * @param {string|null} rawCircuit value of data-circuit
  * @param {string|null} rawMode value of data-mode
  * @param {string|null} rawAnalyzer value of data-analyzer
- * @returns {{circuit: (Object|null), readOnly: boolean, analyzer: boolean}}
+ * @param {string|null} [rawPresets=null] value of data-presets
+ * @returns {{circuit: (Object|null), readOnly: boolean, analyzer: boolean, showPresets: boolean}}
  */
-export function parseEmbedAttributes(rawCircuit, rawMode, rawAnalyzer = null) {
+export function parseEmbedAttributes(rawCircuit, rawMode, rawAnalyzer = null, rawPresets = null) {
     const readOnly = rawMode === 'readonly';
     const analyzer = rawAnalyzer !== '0';
+    const showPresets = rawPresets === '1';
     if (!rawCircuit || typeof rawCircuit !== 'string') {
-        return {circuit: null, readOnly, analyzer};
+        return {circuit: null, readOnly, analyzer, showPresets};
     }
     try {
         const parsed = JSON.parse(rawCircuit);
-        return {circuit: isCircuit(parsed) ? parsed : null, readOnly, analyzer};
+        return {circuit: isCircuit(parsed) ? parsed : null, readOnly, analyzer, showPresets};
     } catch (e) {
-        return {circuit: null, readOnly, analyzer};
+        return {circuit: null, readOnly, analyzer, showPresets};
     }
 }

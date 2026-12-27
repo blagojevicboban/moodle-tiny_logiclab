@@ -34,6 +34,7 @@ $string['menuitem'] = 'LogicLab kolo';
 $string['mountfailed'] = 'Nije moguće učitati LogicLab alat za crtanje kola. Proverite da li je filter_logiclab instaliran i uključen.';
 $string['placeholder'] = 'LogicLab kolo ({$a} komponenti)';
 $string['pluginname'] = 'Tiny LogicLab simulator digitalne logike';
+$string['presetslabel'] = 'Prikaži studentima meni sa vežbama';
 $string['privacy:metadata'] = 'Dodatak Tiny LogicLab ne čuva nikakve lične podatke.';
 $string['readonly'] = 'Zaključaj izmenu kola za studente (mogu samo da menjaju prekidače)';
 $string['update'] = 'Ažuriraj kolo';

@@ -13,10 +13,7 @@ jobs:
       - name: Run tiny_logiclab embed builder tests
         run: node --test tests/*.test.mjs
 
-  # Needs filter_logiclab, which is private until the first release: set the repository variable
-  # LOGICLAB_MOODLE_CI to true when the filter repository is public.
   test:
-    if: ${{ vars.LOGICLAB_MOODLE_CI == 'true' }}
     runs-on: ubuntu-24.04
 
     services:

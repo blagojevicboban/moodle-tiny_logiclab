@@ -25,6 +25,8 @@
         "readonlychecked": false,
         "analyzerlabel": "Show the truth table and expressions to students",
         "analyzerchecked": true,
+        "presetslabel": "Show the exercise menu to students",
+        "presetschecked": false,
         "workspacearia": "LogicLab interactive circuit builder workspace"
     }
 }}
@@ -37,6 +39,10 @@
     <div class="mb-2 form-check">
         <input type="checkbox" class="form-check-input" id="tiny-logiclab-analyzer"{{#analyzerchecked}} checked{{/analyzerchecked}}>
         <label class="form-check-label" for="tiny-logiclab-analyzer">{{analyzerlabel}}</label>
+    </div>
+    <div class="mb-2 form-check">
+        <input type="checkbox" class="form-check-input" id="tiny-logiclab-presets"{{#presetschecked}} checked{{/presetschecked}}>
+        <label class="form-check-label" for="tiny-logiclab-presets">{{presetslabel}}</label>
     </div>
     <div class="tiny-logiclab-builder-mount" role="region" aria-label="{{workspacearia}}"></div>
 </div>

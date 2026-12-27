@@ -34,6 +34,7 @@ $string['menuitem'] = 'LogicLab circuit';
 $string['mountfailed'] = 'Unable to load the LogicLab circuit builder. Ensure filter_logiclab is installed and enabled.';
 $string['placeholder'] = 'LogicLab circuit ({$a} components)';
 $string['pluginname'] = 'LogicLab for TinyMCE';
+$string['presetslabel'] = 'Show the exercise menu to students';
 $string['privacy:metadata'] = 'The Tiny LogicLab plugin does not store any personal data.';
 $string['readonly'] = 'Lock circuit editing for students (they can only operate the switches)';
 $string['update'] = 'Update circuit';

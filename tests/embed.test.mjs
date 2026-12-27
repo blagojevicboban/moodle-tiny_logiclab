@@ -56,20 +56,27 @@ test('buildEmbedHtml marks mode and analyzer and escapes the circuit and the pla
 });
 
 test('parseEmbedAttributes round-trips the circuit written by buildEmbedHtml', () => {
-    const html = buildEmbedHtml(circuit, {readOnly: true}).html;
+    const html = buildEmbedHtml(circuit, {readOnly: true, showPresets: true}).html;
     const attr = (name) => {
         const m = html.match(new RegExp(name + '="([^"]*)"'));
         return m ? m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'")
             .replace(/&amp;/g, '&') : null;
     };
-    const parsed = parseEmbedAttributes(attr('data-circuit'), attr('data-mode'), attr('data-analyzer'));
+    const parsed = parseEmbedAttributes(attr('data-circuit'), attr('data-mode'), attr('data-analyzer'), attr('data-presets'));
     assert.deepEqual(parsed.circuit, circuit);
     assert.equal(parsed.readOnly, true);
     assert.equal(parsed.analyzer, true);
+    assert.equal(parsed.showPresets, true);
 });
 
 test('parseEmbedAttributes tolerates bad input', () => {
-    assert.deepEqual(parseEmbedAttributes('{bad json', 'sandbox'), {circuit: null, readOnly: false, analyzer: true});
-    assert.deepEqual(parseEmbedAttributes(null, 'readonly', '0'), {circuit: null, readOnly: true, analyzer: false});
-    assert.deepEqual(parseEmbedAttributes('{"schema":"other"}', null), {circuit: null, readOnly: false, analyzer: true});
+    assert.deepEqual(parseEmbedAttributes('{bad json', 'sandbox'), {
+        circuit: null, readOnly: false, analyzer: true, showPresets: false,
+    });
+    assert.deepEqual(parseEmbedAttributes(null, 'readonly', '0'), {
+        circuit: null, readOnly: true, analyzer: false, showPresets: false,
+    });
+    assert.deepEqual(parseEmbedAttributes('{"schema":"other"}', null), {
+        circuit: null, readOnly: false, analyzer: true, showPresets: false,
+    });
 });
