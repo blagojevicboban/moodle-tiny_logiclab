@@ -21,7 +21,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-/** Maximum serialized circuit JSON size in bytes (the same 64 KB limit as the PHP verifier). */
+/** Maximum serialized circuit JSON size in bytes (64 KB, because it is stored in the text of the page). */
 export const MAX_CIRCUIT_BYTES = 64 * 1024;
 
 /**

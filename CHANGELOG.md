@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 - 2026-12-27 (stable)
+
+- New option in the dialog: show the exercise menu to students.
+- The LogicLab workspace is loaded only when the dialog opens.
+- Requires filter_logiclab 0.5.0.
+
 ## 0.3.2 - 2026-12-05 (stable)
 - The embed card styles are in editor_styles.css, the only stylesheet Moodle loads into the editor, so the card shows. The toolbar icon is drawn as an outline: Moodle CSS filled the shapes.
 
