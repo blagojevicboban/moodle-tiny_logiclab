@@ -71,12 +71,23 @@ test('parseEmbedAttributes round-trips the circuit written by buildEmbedHtml', (
 
 test('parseEmbedAttributes tolerates bad input', () => {
     assert.deepEqual(parseEmbedAttributes('{bad json', 'sandbox'), {
-        circuit: null, readOnly: false, analyzer: true, showPresets: false,
+        circuit: null, preset: '', readOnly: false, analyzer: true, showPresets: false,
     });
     assert.deepEqual(parseEmbedAttributes(null, 'readonly', '0'), {
-        circuit: null, readOnly: true, analyzer: false, showPresets: false,
+        circuit: null, preset: '', readOnly: true, analyzer: false, showPresets: false,
     });
     assert.deepEqual(parseEmbedAttributes('{"schema":"other"}', null), {
-        circuit: null, readOnly: false, analyzer: true, showPresets: false,
+        circuit: null, preset: '', readOnly: false, analyzer: true, showPresets: false,
     });
+});
+
+test('an embed that names an exercise keeps its name and its exercise menu', () => {
+    const parsed = parseEmbedAttributes(null, 'sandbox', '1', '0', 'p03_de_morgan');
+    assert.deepEqual(parsed, {circuit: null, preset: 'p03_de_morgan', readOnly: false, analyzer: true, showPresets: false});
+    // Without data-presets the viewer shows the menu, so the dialog has the option ticked.
+    assert.equal(parseEmbedAttributes(null, 'sandbox', '1', null, 'p03_de_morgan').showPresets, true);
+    const html = buildEmbedHtml(circuit, {preset: parsed.preset, showPresets: false}).html;
+    assert.match(html, /data-preset="p03_de_morgan"/);
+    assert.match(html, /data-presets="0"/);
+    assert.ok(!html.includes('data-circuit'));
 });

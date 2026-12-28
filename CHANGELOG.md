@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 - 2026-12-28 (stable)
+
+- Fixed: a double click on an embed that names an exercise (`data-preset`) opens that exercise; it used to open Basic gates, and saving replaced the exercise. The embed keeps the name while the circuit is unchanged.
+- Requires filter_logiclab 0.5.1.
+
 ## 0.4.0 - 2026-12-27 (stable)
 
 - New option in the dialog: show the exercise menu to students.

@@ -53,9 +53,10 @@ function showError(bodyEl, message) {
 export async function openDialog(editor, existingNode = null) {
     const existing = existingNode
         ? parseEmbedAttributes(existingNode.getAttribute('data-circuit'), existingNode.getAttribute('data-mode'),
-            existingNode.getAttribute('data-analyzer'), existingNode.getAttribute('data-presets'))
-        : {circuit: null, readOnly: false, analyzer: true, showPresets: false};
-    const isEditing = Boolean(existingNode && existing.circuit);
+            existingNode.getAttribute('data-analyzer'), existingNode.getAttribute('data-presets'),
+            existingNode.getAttribute('data-preset'))
+        : {circuit: null, preset: '', readOnly: false, analyzer: true, showPresets: false};
+    const isEditing = Boolean(existingNode && (existing.circuit || existing.preset));
     const maxKb = Math.round(MAX_CIRCUIT_BYTES / 1024);
 
     const [
@@ -85,6 +86,7 @@ export async function openDialog(editor, existingNode = null) {
     modal.setSaveButtonText(saveLabel);
 
     let workspace = null;
+    let untouched = '';
     modal.getRoot().on(ModalEvents.shown, async() => {
         const bodyEl = modal.getBody()[0];
         const mount = bodyEl?.querySelector('.tiny-logiclab-builder-mount');
@@ -100,8 +102,9 @@ export async function openDialog(editor, existingNode = null) {
                 import('filter_logiclab/ui/workspace-lazy'),
             ]);
             workspace = new Workspace(mount, existing.circuit ?
-                {circuit: existing.circuit, showPresets: true} : {preset: 'p01_basic_gates', showPresets: true});
+                {circuit: existing.circuit, showPresets: true} : {preset: existing.preset || 'p01_basic_gates', showPresets: true});
             await workspace.ready;
+            untouched = JSON.stringify(workspace.getCircuit());
         } catch (e) {
             workspace = null;
             showError(bodyEl, mountFailedText);
@@ -122,7 +125,9 @@ export async function openDialog(editor, existingNode = null) {
         const analyzer = Boolean(bodyEl?.querySelector('#tiny-logiclab-analyzer')?.checked);
         const showPresets = Boolean(bodyEl?.querySelector('#tiny-logiclab-presets')?.checked);
         const placeholderText = await getString('placeholder', component, circuit.nodes.length);
-        const result = buildEmbedHtml(circuit, {readOnly, analyzer, showPresets, placeholderText});
+        // An embed that names an exercise keeps the name while only its options change.
+        const preset = !existing.circuit && existing.preset && JSON.stringify(circuit) === untouched ? existing.preset : '';
+        const result = buildEmbedHtml(circuit, {readOnly, analyzer, showPresets, placeholderText, preset});
         if (!result.ok) {
             ev.preventDefault();
             if (bodyEl) {

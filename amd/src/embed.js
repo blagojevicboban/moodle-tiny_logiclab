@@ -58,6 +58,8 @@ function isCircuit(circuit) {
  * @param {boolean} [options.readOnly=false] students can only operate the switches
  * @param {boolean} [options.analyzer=true] show the truth table and expressions
  * @param {boolean} [options.showPresets=false] show the exercise menu to students
+ * @param {string} [options.preset=''] id of the exercise, when the circuit is that exercise unchanged; the embed then
+ *     names the exercise instead of holding a copy of the circuit
  * @param {string} [options.placeholderText=''] localised placeholder text
  * @param {number} [options.maxBytes=MAX_CIRCUIT_BYTES]
  * @returns {{ok: boolean, html?: string, error?: string, sizeBytes?: number}}
@@ -74,10 +76,16 @@ export function buildEmbedHtml(circuit, options = {}) {
     }
     const mode = options.readOnly ? 'readonly' : 'sandbox';
     const analyzer = options.analyzer === false ? '0' : '1';
-    const presetsAttr = options.showPresets ? ' data-presets="1"' : '';
+    let presetsAttr = options.showPresets ? ' data-presets="1"' : '';
+    let source = `data-circuit="${escapeHtmlAttr(serialized)}"`;
+    if (options.preset) {
+        // Without data-presets the viewer shows the menu for an embed that names an exercise.
+        presetsAttr = ` data-presets="${options.showPresets ? '1' : '0'}"`;
+        source = `data-preset="${escapeHtmlAttr(options.preset)}"`;
+    }
     const label = escapeHtmlAttr(options.placeholderText || `LogicLab (${circuit.nodes.length})`);
     const html = `<div class="logiclab-embed" data-logiclab="1" data-mode="${mode}" data-analyzer="${analyzer}"`
-        + `${presetsAttr} data-circuit="${escapeHtmlAttr(serialized)}"><p>${label}</p></div>`;
+        + `${presetsAttr} ${source}><p>${label}</p></div>`;
     return {ok: true, html, sizeBytes};
 }
 
@@ -88,19 +96,22 @@ export function buildEmbedHtml(circuit, options = {}) {
  * @param {string|null} rawMode value of data-mode
  * @param {string|null} rawAnalyzer value of data-analyzer
  * @param {string|null} [rawPresets=null] value of data-presets
- * @returns {{circuit: (Object|null), readOnly: boolean, analyzer: boolean, showPresets: boolean}}
+ * @param {string|null} [rawPreset=null] value of data-preset
+ * @returns {{circuit: (Object|null), preset: string, readOnly: boolean, analyzer: boolean, showPresets: boolean}}
  */
-export function parseEmbedAttributes(rawCircuit, rawMode, rawAnalyzer = null, rawPresets = null) {
+export function parseEmbedAttributes(rawCircuit, rawMode, rawAnalyzer = null, rawPresets = null, rawPreset = null) {
     const readOnly = rawMode === 'readonly';
     const analyzer = rawAnalyzer !== '0';
-    const showPresets = rawPresets === '1';
+    // The same rule as in the viewer of filter_logiclab.
+    const showPresets = rawPresets === '1' || (rawPresets !== '0' && !rawCircuit && Boolean(rawPreset));
+    const preset = rawPreset || '';
     if (!rawCircuit || typeof rawCircuit !== 'string') {
-        return {circuit: null, readOnly, analyzer, showPresets};
+        return {circuit: null, preset, readOnly, analyzer, showPresets};
     }
     try {
         const parsed = JSON.parse(rawCircuit);
-        return {circuit: isCircuit(parsed) ? parsed : null, readOnly, analyzer, showPresets};
+        return {circuit: isCircuit(parsed) ? parsed : null, preset, readOnly, analyzer, showPresets};
     } catch (e) {
-        return {circuit: null, readOnly, analyzer, showPresets};
+        return {circuit: null, preset, readOnly, analyzer, showPresets};
     }
 }
